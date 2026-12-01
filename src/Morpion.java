@@ -120,6 +120,30 @@ static void affichEchiquier() {
                 casesLibres.add(i + 1);
             }
         }
+
+        int[][] alignements = {
+            {0, 1, 2}, {3, 4, 5}, {6, 7, 8},
+            {0, 3, 6}, {1, 4, 7}, {2, 5, 8},
+            {0, 4, 8}, {2, 4, 6}
+        };
+        String autreSymbole = symbol.equals("X") ? "O" : "X";
+        for (String symboleCible : new String[] {symbol, autreSymbole}) {
+            for (int[] alignement : alignements) {
+                int nbSymboles = 0;
+                int caseLibre = -1;
+                for (int index : alignement) {
+                    if (echiquier[index].equals(symboleCible)) {
+                        nbSymboles++;
+                    } else if (casesLibres.contains(index + 1)) {
+                        caseLibre = index;
+                    }
+                }
+                if (nbSymboles == 2 && caseLibre != -1) {
+                    return caseLibre + 1;
+                }
+            }
+        }
+
         Random rand = new Random();
         return casesLibres.get(rand.nextInt(casesLibres.size()));
     }
